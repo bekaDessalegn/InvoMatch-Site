@@ -76,7 +76,7 @@ export function ContactPage() {
           </label>
           <label htmlFor="email">
             Email
-            <input {...field("email")} type="email" autoComplete="email" placeholder="you@yourstore.com" />
+            <input {...field("email")} type="email" autoComplete="email" placeholder="you@gmail.com" />
             {error("email")}
           </label>
           <label htmlFor="store">
