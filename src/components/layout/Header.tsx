@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { siteConfig } from "../../config/site";
+import { Icon } from "../Icon";
+import { Logo } from "../Logo";
 
 const links = [
   { to: "/#features", label: "Features" },
@@ -12,61 +13,65 @@ const links = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const { pathname, hash } = useLocation();
+  const here = pathname + hash;
+  const close = () => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    // The menu covers the page, so the page behind it should not scroll.
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 861px)");
+    const onChange = () => wide.matches && setOpen(false);
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
+  }, []);
+
+  const items = links.map((link) => (
+    <Link key={link.to} to={link.to} aria-current={here === link.to ? "page" : undefined} onClick={close}>
+      {link.label}
+    </Link>
+  ));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-background)]/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:h-20 md:px-6">
-        <Link to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <img src={siteConfig.brand.logo} alt="" className="h-9 w-9 rounded-xl bg-white object-contain" />
-          <span className="text-lg font-extrabold tracking-tight text-[var(--color-primary)]">
-            {siteConfig.appName}
-          </span>
+    <header className="header">
+      <div className="wrap">
+        <Link to="/" className="brand" onClick={close}>
+          <Logo height={32} />
+          {siteConfig.appName}
         </Link>
-        <nav className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className="text-sm font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-primary)]"
-            >
-              {link.label}
-            </Link>
-          ))}
-          <Link
-            to="/contact"
-            className="rounded-full bg-[var(--color-primary)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--color-primary-dark)]"
-          >
+        <nav className="nav" aria-label="Main">
+          {items}
+          <Link to="/contact" className="button primary">
             Talk to us
           </Link>
         </nav>
         <button
           type="button"
-          className="rounded-lg p-2 text-[var(--color-text)] md:hidden"
-          aria-label="Toggle menu"
+          className="menu-button"
+          aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
+          aria-controls="mobile-menu"
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
+          <Icon name={open ? "close" : "menu"} />
         </button>
       </div>
-      {open && (
-        <div className="border-t border-[var(--color-border)] bg-white px-4 py-4 md:hidden">
-          <div className="flex flex-col gap-3">
-            {links.map((link) => (
-              <Link key={link.to} to={link.to} className="font-semibold" onClick={() => setOpen(false)}>
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              to="/contact"
-              onClick={() => setOpen(false)}
-              className="rounded-full bg-[var(--color-primary)] px-4 py-3 text-center font-bold text-white"
-            >
-              Talk to us
-            </Link>
-          </div>
-        </div>
-      )}
+      <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile" hidden={!open}>
+        {items}
+        <Link to="/contact" className="button primary" onClick={close}>
+          Talk to us
+        </Link>
+      </nav>
     </header>
   );
 }

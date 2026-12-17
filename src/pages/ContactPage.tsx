@@ -1,63 +1,112 @@
 import { type FormEvent, useState } from "react";
+import { PageTitle } from "../components/PageTitle";
 import { siteConfig } from "../config/site";
 
+type FieldName = "name" | "email" | "store" | "message";
+
+const problems: Record<FieldName, string> = {
+  name: "Enter your name",
+  email: "Enter a valid email",
+  store: "Enter the store name",
+  message: "Tell us how we can help",
+};
+
 export function ContactPage() {
+  const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [sent, setSent] = useState(false);
+  const { supportEmail, responseTime } = siteConfig.contact;
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get("name") ?? "");
-    const email = String(data.get("email") ?? "");
-    const store = String(data.get("store") ?? "");
-    const message = String(data.get("message") ?? "");
-    const subject = encodeURIComponent(`InvoMatch — ${store || "new store"}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nStore: ${store}\n\n${message}`);
-    window.location.href = `mailto:${siteConfig.contact.supportEmail}?subject=${subject}&body=${body}`;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const value = (name: FieldName) => String(data.get(name) ?? "").trim();
+
+    const found: Partial<Record<FieldName, string>> = {};
+    for (const name of Object.keys(problems) as FieldName[]) {
+      const valid = name === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value(name)) : value(name) !== "";
+      if (!valid) found[name] = problems[name];
+    }
+    setErrors(found);
+    setSent(false);
+
+    const first = Object.keys(found)[0];
+    if (first) {
+      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+
+    const subject = encodeURIComponent(`InvoMatch: ${value("store")}`);
+    const body = encodeURIComponent(
+      `Name: ${value("name")}\nEmail: ${value("email")}\nStore: ${value("store")}\n\n${value("message")}`,
+    );
+    window.location.href = `mailto:${supportEmail}?subject=${subject}&body=${body}`;
     setSent(true);
   }
 
-  return (
-    <section className="mx-auto max-w-3xl px-4 py-16 md:px-6">
-      <p className="text-sm font-bold uppercase tracking-wide text-[var(--color-primary)]">Contact</p>
-      <h1 className="mt-3 text-4xl font-extrabold tracking-tight">Tell us about the store</h1>
-      <p className="mt-4 text-lg text-[var(--color-text-muted)]">{siteConfig.contact.responseTime}</p>
-      <form onSubmit={onSubmit} className="mt-10 space-y-4 rounded-3xl border border-[var(--color-border)] bg-white p-6">
-        <Field label="Name" name="name" />
-        <Field label="Email" name="email" type="email" />
-        <Field label="Store name" name="store" />
-        <label className="block text-sm font-bold">
-          How can we help?
-          <textarea
-            name="message"
-            required
-            rows={5}
-            className="mt-2 w-full rounded-xl border border-[var(--color-border)] px-3 py-2 font-normal"
-          />
-        </label>
-        <button type="submit" className="rounded-full bg-[var(--color-primary)] px-6 py-3 font-bold text-white">
-          Send
-        </button>
-        {sent && (
-          <p className="text-sm text-[var(--color-text-muted)]">
-            Your email app should open a message to {siteConfig.contact.supportEmail}. Send it from there.
-          </p>
-        )}
-      </form>
-    </section>
-  );
-}
+  const field = (name: FieldName) => ({
+    name,
+    id: name,
+    "aria-invalid": errors[name] ? true : undefined,
+    "aria-describedby": errors[name] ? `${name}-error` : undefined,
+  });
+  const error = (name: FieldName) =>
+    errors[name] && (
+      <span id={`${name}-error`} className="field-error">
+        {errors[name]}
+      </span>
+    );
 
-function Field({ label, name, type = "text" }: { label: string; name: string; type?: string }) {
   return (
-    <label className="block text-sm font-bold">
-      {label}
-      <input
-        name={name}
-        type={type}
-        required
-        className="mt-2 w-full rounded-xl border border-[var(--color-border)] px-3 py-2 font-normal"
-      />
-    </label>
+    <div className="tinted">
+      <PageTitle>Contact</PageTitle>
+      <div className="wrap two">
+        <div className="page-intro">
+          <h1 className="display">Tell us about the store</h1>
+          <p className="lead muted">{responseTime}</p>
+          <a className="subheading text-link" href={`mailto:${supportEmail}`}>
+            {supportEmail}
+          </a>
+        </div>
+        <form className="contact-form" onSubmit={onSubmit} noValidate>
+          <label htmlFor="name">
+            Name
+            <input {...field("name")} autoComplete="name" />
+            {error("name")}
+          </label>
+          <label htmlFor="email">
+            Email
+            <input {...field("email")} type="email" autoComplete="email" placeholder="you@yourstore.com" />
+            {error("email")}
+          </label>
+          <label htmlFor="store">
+            Store name
+            <input {...field("store")} autoComplete="organization" placeholder="Main Street Market" />
+            {error("store")}
+          </label>
+          <label htmlFor="message">
+            How can we help?
+            <textarea
+              {...field("message")}
+              placeholder="Tell us what you receive and how many suppliers you buy from."
+            />
+            {error("message")}
+          </label>
+          <div>
+            <button type="submit" className="button primary">
+              Send
+            </button>
+          </div>
+          <div role="status">
+            {sent && (
+              <p className="form-sent">
+                Your email app should open with this message ready. Send it from there, or write to {supportEmail}.
+              </p>
+            )}
+          </div>
+          <p className="small muted">This opens your email app with the message ready to send.</p>
+        </form>
+      </div>
+    </div>
   );
 }

@@ -1,51 +1,42 @@
 import { Link } from "react-router-dom";
 import { siteConfig } from "../../config/site";
+import { Logo } from "../Logo";
 
 export function Footer() {
   return (
-    <footer className="bg-[var(--color-dark)] text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-4 md:px-6">
-        <div>
-          <div className="flex items-center gap-2">
-            <img src={siteConfig.brand.logo} alt="" className="h-8 w-8 rounded-lg bg-white object-contain" />
-            <span className="font-extrabold">{siteConfig.appName}</span>
+    <footer className="footer dark">
+      <div className="wrap">
+        <div className="footer-grid">
+          <div>
+            <Link to="/" className="brand">
+              <Logo height={30} color="#fff" />
+              {siteConfig.appName}
+            </Link>
+            <p className="footer-about">Scan supplier invoices, catch price changes, and check what actually arrived.</p>
           </div>
-          <p className="mt-4 text-sm leading-6 text-white/70">
-            Scan supplier invoices, catch price changes, and check what actually arrived.
-          </p>
+          <FooterColumn title="Product" links={siteConfig.footer.product} />
+          <FooterColumn title="Legal" links={siteConfig.footer.legal} />
+          <FooterColumn title="Contact" links={siteConfig.footer.contact} />
         </div>
-        <FooterColumn title="Product" links={siteConfig.footer.product} />
-        <FooterColumn title="Legal" links={siteConfig.footer.legal} />
-        <FooterColumn title="Contact" links={siteConfig.footer.contact} />
-      </div>
-      <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-white/50">
-        © {new Date().getFullYear()} {siteConfig.company.legalName}. All rights reserved.
+        <p className="footer-note">
+          © {new Date().getFullYear()} {siteConfig.company.legalName}. All rights reserved.
+        </p>
       </div>
     </footer>
   );
 }
 
-function FooterColumn({
-  title,
-  links,
-}: {
-  title: string;
-  links: readonly { href: string; label: string }[];
-}) {
+function FooterColumn({ title, links }: { title: string; links: readonly { href: string; label: string }[] }) {
   return (
     <div>
-      <h2 className="text-sm font-bold uppercase tracking-wide text-white/50">{title}</h2>
-      <ul className="mt-4 space-y-2">
+      <h2>{title}</h2>
+      <ul>
         {links.map((link) => (
           <li key={link.label}>
             {link.href.startsWith("mailto:") ? (
-              <a href={link.href} className="text-sm text-white/80 hover:text-white">
-                {link.label}
-              </a>
+              <a href={link.href}>{link.label}</a>
             ) : (
-              <Link to={link.href} className="text-sm text-white/80 hover:text-white">
-                {link.label}
-              </Link>
+              <Link to={link.href}>{link.label}</Link>
             )}
           </li>
         ))}

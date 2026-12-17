@@ -1,7 +1,4 @@
 export const siteConfig = {
-  brand: {
-    logo: "/logo.png",
-  },
   appName: "InvoMatch",
   siteUrl: "https://invomatch.app",
   company: {
@@ -10,7 +7,7 @@ export const siteConfig = {
   },
   privacy: {
     effectiveDate: "November 9, 2026",
-    lastUpdated: "November 9, 2026",
+    lastUpdated: "December 16, 2026",
     primaryRegion: "United States",
   },
   terms: {
@@ -22,8 +19,9 @@ export const siteConfig = {
     supportEmail: "support@invomatch.app",
     responseTime: "We typically respond within 2 business days.",
   },
-  appStoreUrl: "",
-  playStoreUrl: "",
+  /** Fill these in when the app is public. The home page then shows a button for each. */
+  appStoreUrl: "" as string,
+  playStoreUrl: "" as string,
   footer: {
     product: [
       { href: "/#features", label: "Features" },
