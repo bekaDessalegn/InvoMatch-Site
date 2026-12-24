@@ -8,6 +8,7 @@ const links = [
   { to: "/#features", label: "Features" },
   { to: "/#pricing", label: "Plans" },
   { to: "/#stores", label: "Stores" },
+  { to: "/#download", label: "Download" },
   { to: "/contact", label: "Contact" },
 ];
 

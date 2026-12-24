@@ -524,6 +524,70 @@ main:focus {
   font-weight: 600;
 }
 
+/* Download */
+
+.download {
+  padding-bottom: 0;
+}
+
+.download .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: center;
+  gap: 96px;
+}
+
+.download-copy {
+  max-width: 620px;
+  padding-bottom: 112px;
+}
+
+.download-copy .lead {
+  margin-top: 16px;
+}
+
+.download .phone {
+  align-self: end;
+  height: 460px;
+}
+
+.stores-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.store-button {
+  min-width: 224px;
+  padding: 13px 24px 14px;
+  border-radius: 14px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  letter-spacing: -0.28px;
+  transition: background 0.15s;
+}
+
+.store-button small {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+a.store-button:hover {
+  background: var(--primary-dark);
+}
+
+.store-button.soon {
+  background: #e6e8f0;
+  color: var(--text-muted);
+}
+
 /* Closing call to action */
 
 .cta {
@@ -880,6 +944,29 @@ main:focus {
     line-height: 48px;
   }
 
+  .download {
+    padding-bottom: 0;
+  }
+
+  .download .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .download-copy {
+    padding-bottom: 0;
+  }
+
+  .download .phone {
+    width: 250px;
+    height: 330px;
+    margin: auto;
+  }
+
+  .store-button {
+    flex: 1 1 100%;
+  }
+
   .cta {
     padding: 64px 0;
   }
@@ -919,7 +1006,8 @@ main:focus {
     scroll-behavior: auto;
   }
 
-  .button {
+  .button,
+  .store-button {
     transition: none;
   }
 }
