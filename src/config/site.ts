@@ -2,18 +2,7 @@ export const siteConfig = {
   appName: "InvoMatch",
   siteUrl: "https://invomatch.app",
   company: {
-    legalName: "InvoMatch",
-    addressLine: "",
-  },
-  privacy: {
-    effectiveDate: "November 9, 2026",
-    lastUpdated: "December 16, 2026",
-    primaryRegion: "United States",
-  },
-  terms: {
-    effectiveDate: "November 9, 2026",
-    lastUpdated: "November 9, 2026",
-    governingLawRegion: "United States",
+    legalName: "Habra LLC",
   },
   contact: {
     supportEmail: "support@invomatch.app",
@@ -31,6 +20,7 @@ export const siteConfig = {
     legal: [
       { href: "/privacy", label: "Privacy Policy" },
       { href: "/terms", label: "Terms of Service" },
+      { href: "/delete-account", label: "Delete your account" },
     ],
     contact: [
       { href: "/contact", label: "Contact" },

@@ -575,11 +575,35 @@ main:focus {
 
 .legal-text {
   display: grid;
-  gap: 40px;
+  align-content: start;
+  gap: 12px;
 }
 
 .legal-text h2 {
-  margin-bottom: 10px;
+  margin-top: 28px;
+}
+
+.legal-text h2:first-child {
+  margin-top: 0;
+}
+
+.legal-text ul,
+.legal-text ol {
+  display: grid;
+  gap: 6px;
+  padding-left: 22px;
+}
+
+.legal-text ul {
+  list-style: disc;
+}
+
+.legal-text ol {
+  list-style: decimal;
+}
+
+.legal-text .button {
+  margin-top: 8px;
 }
 
 .contact-form {
@@ -879,10 +903,6 @@ main:focus {
 
   .contact-form .button {
     width: 100%;
-  }
-
-  .legal-text {
-    gap: 28px;
   }
 
   .footer {

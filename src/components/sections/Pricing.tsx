@@ -13,7 +13,7 @@ export function Pricing() {
         <h2 className="heading">Plans by how much you scan</h2>
         <p className="lead muted intro">
           One scan is one invoice read or one delivery check, not each photo. Unused monthly scans do not roll over.
-          The monthly price is the one shown at checkout in the app.
+          The monthly price is the one shown at checkout in the app. Plans renew every month until you cancel in the app.
         </p>
         <div className="plans">
           {plans.map((plan) => (
